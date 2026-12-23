@@ -6,6 +6,10 @@
 ## Live Website
 🔗 https://arjunbasava.github.io/CSA1024/LAB/Exp%201/
 
+## Figma Design
+🎨 https://www.figma.com/design/RkMt1bGXqBwh1kvcTpBMwe/Exp-1---Online-Bus-Booking-Website--BusGo-
+(Anyone with the link can view — 4 screens: Home/Search, Bus Results, Seat Selection, Booking Confirmation)
+
 ## Aim
 To design and develop a website for **online bus ticket booking** (BusGo), applying
 software engineering design principles — user interface design, modular front-end
