@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BusGo — Online Bus Booking</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header class="nav">
+  <div class="logo">🚌 Bus<span>Go</span></div>
+  <nav>
+    <a href="#search">Book Tickets</a>
+    <a href="#routes">Popular Routes</a>
+    <a href="#why">Why BusGo</a>
+    <a href="#help">Help</a>
+  </nav>
+  <button class="btn btn-ghost" onclick="showBookings()">My Bookings</button>
+</header>
+
+<section class="hero" id="search">
+  <h1>Book bus tickets online,<br />travel anywhere in India.</h1>
+  <p>Compare 2,500+ bus operators, choose your seat, and get your e-ticket instantly.</p>
+
+  <form class="search-card" id="searchForm">
+    <label>From
+      <select id="fromCity" required>
+        <option>Chennai</option><option>Bengaluru</option><option>Hyderabad</option>
+        <option>Coimbatore</option><option>Madurai</option><option>Pondicherry</option>
+        <option>Salem</option><option>Trichy</option>
+      </select>
+    </label>
+    <button type="button" class="swap" id="swapBtn" title="Swap cities">⇄</button>
+    <label>To
+      <select id="toCity" required>
+        <option>Bengaluru</option><option>Chennai</option><option>Hyderabad</option>
+        <option>Coimbatore</option><option>Madurai</option><option>Pondicherry</option>
+        <option>Salem</option><option>Trichy</option>
+      </select>
+    </label>
+    <label>Date of Journey
+      <input type="date" id="journeyDate" required />
+    </label>
+    <label>Passengers
+      <select id="passengers">
+        <option>1</option><option>2</option><option>3</option><option>4</option>
+      </select>
+    </label>
+    <button class="btn btn-primary" type="submit">Search Buses</button>
+  </form>
+  <p class="hero-note">✓ Free cancellation on select buses &nbsp;·&nbsp; ✓ Live bus tracking &nbsp;·&nbsp; ✓ Instant e-ticket</p>
+</section>
+
+<main>
+  <section id="results" class="results hidden">
+    <h2 id="resultsTitle">Available Buses</h2>
+    <div id="busList"></div>
+  </section>
+
+  <section id="routes" class="section">
+    <h2>Popular Routes</h2>
+    <div class="route-grid" id="routeGrid"></div>
+  </section>
+
+  <section id="why" class="section">
+    <h2>Why Book with BusGo?</h2>
+    <div class="feature-grid">
+      <div class="feature"><div class="icon">💺</div><h3>Choose Your Seat</h3><p>Pick window, aisle, lower or upper berth on a live seat map before you pay.</p></div>
+      <div class="feature"><div class="icon">⚡</div><h3>Instant E-Ticket</h3><p>Your ticket is confirmed in seconds and sent to your phone and email.</p></div>
+      <div class="feature"><div class="icon">📍</div><h3>Live Tracking</h3><p>Track your bus in real time and reach the boarding point on time.</p></div>
+      <div class="feature"><div class="icon">↩️</div><h3>Easy Cancellation</h3><p>Cancel or reschedule in a few taps with refunds to your account.</p></div>
+    </div>
+  </section>
+
+  <section id="help" class="section help">
+    <h2>Need Help?</h2>
+    <p>Call us at <strong>1800-123-4567</strong> (24×7) or email <strong>support@busgo.example</strong>.</p>
+  </section>
+</main>
+
+<footer>
+  <p>BusGo — CSA1024 Software Engineering Lab · Experiment 1 · Designed by Arjun Basava</p>
+</footer>
+
+<!-- Seat selection modal -->
+<div class="modal hidden" id="seatModal">
+  <div class="modal-card">
+    <button class="close" onclick="closeModal('seatModal')">✕</button>
+    <h3 id="seatTitle">Select Seats</h3>
+    <div class="legend">
+      <span><i class="seat available"></i> Available</span>
+      <span><i class="seat selected"></i> Selected</span>
+      <span><i class="seat booked"></i> Booked</span>
+    </div>
+    <div class="bus-layout">
+      <div class="driver">🧑‍✈️ Driver</div>
+      <div id="seatGrid" class="seat-grid"></div>
+    </div>
+    <div class="booking-bar">
+      <div><strong id="selectedInfo">No seats selected</strong><br /><span id="fareInfo"></span></div>
+      <button class="btn btn-primary" id="continueBtn" disabled onclick="openPassenger()">Continue</button>
+    </div>
+  </div>
+</div>
+
+<!-- Passenger details modal -->
+<div class="modal hidden" id="passengerModal">
+  <div class="modal-card">
+    <button class="close" onclick="closeModal('passengerModal')">✕</button>
+    <h3>Passenger Details</h3>
+    <form id="passengerForm">
+      <label>Full Name <input id="pName" required placeholder="e.g. Arjun Basava" /></label>
+      <label>Age <input id="pAge" type="number" min="1" max="120" required /></label>
+      <label>Gender
+        <select id="pGender"><option>Male</option><option>Female</option><option>Other</option></select>
+      </label>
+      <label>Mobile Number <input id="pPhone" type="tel" pattern="[0-9+ ]{10,15}" required placeholder="+91 98765 43210" /></label>
+      <label>Email <input id="pEmail" type="email" required placeholder="you@example.com" /></label>
+      <div class="summary" id="bookingSummary"></div>
+      <button class="btn btn-primary btn-block" type="submit">Confirm Booking</button>
+    </form>
+  </div>
+</div>
+
+<!-- Confirmation modal -->
+<div class="modal hidden" id="confirmModal">
+  <div class="modal-card center">
+    <div class="success">✅</div>
+    <h3>Booking Confirmed!</h3>
+    <div class="summary" id="confirmSummary"></div>
+    <button class="btn btn-primary" onclick="closeModal('confirmModal')">Done</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
