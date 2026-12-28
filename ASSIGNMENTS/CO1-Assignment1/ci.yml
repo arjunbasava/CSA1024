@@ -1,0 +1,46 @@
+name: CI-CD Omnichannel Retail
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: pip install -r requirements.txt || echo "no requirements yet"
+      - name: Lint
+        run: echo "lint: flake8 / eslint"
+      - name: Unit tests
+        run: echo "unit tests: pytest / jest --coverage"
+      - name: Security scan (SAST/SCA)
+        run: echo "CodeQL + Dependabot checks"
+      - name: Build Docker image
+        run: echo "docker build -t retail:${{ github.sha }} ."
+  deploy-staging:
+    needs: build-test
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy to staging
+        run: echo "deploy image ${{ github.sha }} to staging"
+      - name: E2E smoke tests
+        run: echo "playwright: browse -> pay -> pickup"
+  deploy-production:
+    needs: deploy-staging
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Manual approval gate
+        run: echo "approved via environment protection rules"
+      - name: Canary deploy 5% then 100%
+        run: echo "canary release with automatic rollback on error-rate alert"
